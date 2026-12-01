@@ -233,7 +233,9 @@
   .contact { margin:0; max-width:22rem; font-size:1.25rem; font-style:italic; line-height:1.55; color:color-mix(in srgb, var(--c1) 85%, transparent); }
   footer .names { margin-top:2.5rem; }
   .eyebrow, .kicker, .btn, .unit span { letter-spacing:.06em; }
-  .rank { display:flex; justify-content:center; align-items:center; gap:1.5rem; margin:2rem 0 0; font-size:1.2rem; text-transform:uppercase; }
+  /* same columns as .families so each label sits under its family and the bar is centred */
+  .rank { display:grid; grid-template-columns:1fr 1px 1fr; align-items:center; gap:0 .5rem; max-width:36rem; margin:2rem -.75rem 0; font-size:1.2rem; text-transform:uppercase; white-space:nowrap; }
+  @media (min-width:600px) { .rank { margin:2rem auto 0; } }
   .rank i { width:1px; height:1.8rem; background:var(--c7); }
   .bigdate { margin:.4rem 0 0; font-family:var(--font-num); font-size:2.9rem; line-height:1.15; color:var(--c7); white-space:nowrap; }
 
