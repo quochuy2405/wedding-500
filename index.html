@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sarah &amp; Joey | Invitation</title>
-<meta name="description" content="We joyfully invite you to the wedding of Sarah &amp; Joey.">
+<title>Minh Hoàng &amp; Diệu Vi | Thiệp cưới</title>
+<meta name="description" content="Trân trọng kính mời đến lễ thành hôn của Minh Hoàng và Diệu Vi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Marck+Script&family=Pinyon+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
   :root {
     --c0:#330516; --c1:#E8D7C4; --c2:#2E0A14; --c3:#BBA8A6; --c4:#330516;
     --c5:#F4EDE3; --c6:#F6EEE4; --c7:#F3E8DA; --c8:#DCCBBA; --c9:#C9B28C; --c10:#6B4A4F;
     --font-body:"Cormorant Garamond", Georgia, serif;
-    --font-display:"Pinyon Script", "Marck Script", cursive;
+    --font-display:"Dancing Script", cursive;
     --ease:cubic-bezier(.22,1,.36,1);
   }
   * { box-sizing:border-box; }
@@ -46,31 +46,6 @@
   }
   #cover.playing #tapHint { opacity:0; }
   @keyframes gentle-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
-
-  .lang {
-    position:fixed; top:1rem; right:1rem; z-index:50;
-  }
-  .lang-btn {
-    display:flex; align-items:center; gap:.5rem; cursor:pointer;
-    border:1px solid color-mix(in srgb, var(--c8) 70%, transparent);
-    background:color-mix(in srgb, var(--c4) 90%, transparent);
-    color:var(--c1); border-radius:999px; padding:.5rem .65rem .5rem .75rem;
-    font-family:var(--font-body); font-size:12px; font-weight:600;
-    letter-spacing:.18em; text-transform:uppercase;
-  }
-  .lang-btn svg { width:14px; height:14px; }
-  .lang-menu {
-    display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:168px;
-    background:var(--c4); border:1px solid color-mix(in srgb, var(--c8) 55%, transparent);
-    padding:6px; box-shadow:0 12px 30px rgba(0,0,0,.28);
-  }
-  .lang.open .lang-menu { display:block; }
-  .lang-menu button {
-    display:flex; width:100%; align-items:center; gap:.55rem; cursor:pointer;
-    background:transparent; border:0; color:var(--c7);
-    font-family:var(--font-body); font-size:16px; padding:.5rem .7rem; text-align:left;
-  }
-  .lang-menu button[aria-current="true"], .lang-menu button:hover { background:rgba(243,232,218,.08); }
 
   #music {
     position:fixed; right:1rem; bottom:1rem; z-index:50;
@@ -122,7 +97,7 @@
     to { transform:translateY(4px) rotate(-1.5deg); }
   }
   .frame { aspect-ratio:4/3; overflow:hidden; background:color-mix(in srgb, var(--c8) 50%, transparent); }
-  .frame img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); display:block; }
+  .frame img { width:100%; height:100%; object-fit:cover; object-position:center 12%; display:block; }
   .stamp {
     margin:0; font-family:"Reenie Beanie", cursive; text-align:center;
     font-size:2.6em; line-height:1; padding-top:.2em;
@@ -183,72 +158,19 @@
   .story .item-copy { margin-top:.75rem; line-height:1.65; }
   .hline { display:block; width:2.5rem; height:1px; margin:2rem 0; background:color-mix(in srgb, var(--c9) 50%, transparent); }
 
-  .faq { max-width:24rem; margin:2.5rem auto 0; border-top:1px solid color-mix(in srgb, var(--c9) 30%, transparent); }
-  .faq-item { border-bottom:1px solid color-mix(in srgb, var(--c9) 30%, transparent); }
-  .faq-item button {
-    width:100%; display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;
-    padding:1.25rem 0; background:none; border:0; cursor:pointer; text-align:left; color:var(--c7);
-    font-family:var(--font-body); font-size:1.25rem; line-height:1.35;
-  }
-  .faq-item .plus { color:var(--c9); font-weight:300; font-size:1.25rem; line-height:1; margin-top:.15rem; }
-  .faq-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s var(--ease); }
-  .faq-item.open .faq-panel { grid-template-rows:1fr; }
-  .faq-panel > div { overflow:hidden; }
-  .faq-panel p { margin:0 0 1.15rem; text-align:left; color:var(--c3); font-size:1.125rem; line-height:1.65; }
+  .families { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem 1rem; max-width:36rem; margin:2.5rem auto 0; }
+  .families h3 { margin:0 0 .7rem; font-size:.78rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; }
+  .families p { margin:.15rem 0; font-size:1.05rem; line-height:1.45; color:var(--c1); }
+  .families .addr { margin-top:.55rem; color:var(--c3); font-style:italic; }
+  .swatches { display:flex; justify-content:center; gap:.55rem; margin-top:1.1rem; }
+  .swatches i { width:1.35rem; height:1.35rem; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
 
-  form {
-    max-width:24rem; margin:2.5rem auto 0; display:flex; flex-direction:column; gap:1.5rem;
-    background:var(--c5); color:var(--c2); padding:2.25rem 1.75rem; text-align:left;
-  }
-  form label, form .lbl {
-    display:block; margin-bottom:.25rem; font-size:10px; font-weight:500;
-    letter-spacing:.22em; text-transform:uppercase; color:var(--c10);
-  }
-  form input[type="text"], form input[type="email"], form input[type="number"], form textarea {
-    width:100%; appearance:none; border:0; border-bottom:1px solid var(--c8);
-    border-radius:0; background:transparent; padding:.5rem 0; outline:none;
-    font-family:var(--font-body); font-size:1.125rem; color:var(--c2);
-  }
-  form textarea { min-height:4.5rem; resize:vertical; }
-  form input::placeholder, form textarea::placeholder { color:color-mix(in srgb, var(--c10) 60%, transparent); }
-  form input:focus, form textarea:focus { border-bottom-color:var(--c0); }
-  .choices { display:flex; flex-direction:column; gap:.75rem; padding-top:.25rem; }
-  .choices label {
-    display:flex; align-items:center; gap:.75rem; margin:0;
-    letter-spacing:0; text-transform:none; font-size:.95rem; font-weight:400; color:var(--c2); cursor:pointer;
-  }
-  .choices input {
-    appearance:none; width:1rem; height:1rem; border-radius:50%; border:1px solid var(--c8);
-    background:transparent; margin:0; cursor:pointer;
-  }
-  .choices input:checked { border-color:var(--c0); background:var(--c0); box-shadow:inset 0 0 0 3px var(--c5); }
-  form .send {
-    margin-top:.5rem; border:0; cursor:pointer; background:var(--c0); color:var(--c6);
-    font-family:var(--font-body); font-size:12px; font-weight:500; letter-spacing:.28em;
-    text-transform:uppercase; padding:1rem 1.5rem;
-  }
-  form .send:disabled { opacity:.6; cursor:default; }
-  .form-error { margin:0; color:#8e3f2e; font-size:.95rem; }
-  .thanks {
-    max-width:24rem; margin:2.5rem auto 0; background:var(--c5); color:var(--c2);
-    padding:2.5rem 1.75rem;
-  }
-  .thanks h3 { margin:0; font-family:var(--font-display); font-size:2.6rem; font-weight:400; color:var(--c0); line-height:1.1; }
-  .thanks p { margin:.8rem 0 0; font-size:1.15rem; color:var(--c10); }
   .hidden { display:none !important; }
-
   footer { position:relative; z-index:1; background:var(--c4); padding:2rem 1.5rem 6rem; display:flex; flex-direction:column; align-items:center; }
   footer .rule { margin-bottom:3.5rem; }
-  .contact { margin:0; font-size:1.125rem; font-style:italic; color:color-mix(in srgb, var(--c1) 85%, transparent); }
-  .contact a { display:inline-block; margin-top:.25rem; color:var(--c1); font-style:italic; font-size:1.125rem; text-decoration:none; }
-  footer .names { margin-top:3rem; }
-
-  html[lang="vi"] .eyebrow,
-  html[lang="vi"] .kicker,
-  html[lang="vi"] .btn,
-  html[lang="vi"] .place,
-  html[lang="vi"] .item-title,
-  html[lang="vi"] .unit span { letter-spacing:.14em; }
+  .contact { margin:0; max-width:22rem; font-size:1.125rem; font-style:italic; line-height:1.55; color:color-mix(in srgb, var(--c1) 85%, transparent); }
+  footer .names { margin-top:2.5rem; }
+  .eyebrow, .kicker, .btn, .place, .item-title, .unit span { letter-spacing:.14em; }
 
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -256,383 +178,141 @@
   }
 </style>
 </head>
-
 <body class="locked">
 
 <div id="cover">
   <img id="entryPoster" src="assets/entry.png" alt="">
-  <p id="tapHint"></p>
+  <p id="tapHint">Chạm vào dấu sáp để mở</p>
 </div>
 
-<div class="lang" id="lang">
-  <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false">
-    <span id="langFlag">🇬🇧</span>
-    <span id="langCode">en</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-  </button>
-  <div class="lang-menu" role="menu">
-    <button type="button" data-lang="vi" role="menuitem">🇻🇳 Tiếng Việt</button>
-    <button type="button" data-lang="en" role="menuitem">🇬🇧 English</button>
-  </div>
-</div>
-
-<button id="music" type="button" aria-label="Play music">
+<button id="music" type="button" aria-label="Bật nhạc">
   <svg id="iconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
   <svg id="iconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
 </button>
 
 <div class="page">
   <section class="hero">
-    <p class="eyebrow" id="inviteLine"></p>
-    <h1><span id="name1"></span><span class="amp">&amp;</span><span id="name2"></span></h1>
+    <p class="eyebrow">Trân trọng kính mời</p>
+    <h1><span>Minh Hoàng</span><span class="amp">&amp;</span><span>Diệu Vi</span></h1>
     <div class="booth">
       <img class="slot" src="assets/prop-slot.webp" alt="">
       <div class="strip-clip">
         <div class="strip" id="strip">
-          <div class="frame"><img src="assets/photo1.webp" alt="" style="object-position:50% 50%"></div>
-          <div class="frame"><img src="assets/photo2.webp" alt="" style="object-position:54% 51%"></div>
-          <div class="frame"><img src="assets/photo3.webp" alt="" style="object-position:50% 50%"></div>
-          <p class="stamp" id="stamp"></p>
+          <div class="frame"><img src="assets/anh1.jpg" alt="Minh Hoàng và Diệu Vi"></div>
+          <div class="frame"><img src="assets/anh2.jpg" alt="Minh Hoàng và Diệu Vi"></div>
+          <div class="frame"><img src="assets/anh3.jpg" alt="Minh Hoàng và Diệu Vi"></div>
+          <p class="stamp">28.12.2026</p>
         </div>
       </div>
     </div>
-    <p class="place"><span id="venueShort"></span><span class="city" id="city"></span></p>
+    <p class="place"><span>The Harvest</span><span class="city">Hồ Chí Minh</span></p>
   </section>
 
   <section>
-    <h2 class="script" id="countTitle"></h2>
-    <p class="sub" id="countSub"></p>
+    <h2 class="script">Đếm ngược</h2>
+    <p class="sub">Đến ngày trọng đại của chúng tôi</p>
     <span class="rule"></span>
     <div class="count">
-      <div class="unit"><b id="cdD">0</b><span id="cdDl"></span></div>
+      <div class="unit"><b id="cdD">0</b><span>Ngày</span></div>
       <span class="colon">:</span>
-      <div class="unit"><b id="cdH">0</b><span id="cdHl"></span></div>
+      <div class="unit"><b id="cdH">0</b><span>Giờ</span></div>
       <span class="colon">:</span>
-      <div class="unit"><b id="cdM">0</b><span id="cdMl"></span></div>
+      <div class="unit"><b id="cdM">0</b><span>Phút</span></div>
       <span class="colon">:</span>
-      <div class="unit"><b id="cdS">0</b><span id="cdSl"></span></div>
+      <div class="unit"><b id="cdS">0</b><span>Giây</span></div>
     </div>
   </section>
 
   <section>
-    <h2 class="kicker" id="venueTitle"></h2>
+    <h2 class="kicker">Hai gia đình</h2>
+    <span class="rule"></span>
+    <div class="families">
+      <div>
+        <h3>Nhà trai</h3>
+        <p>Ông Trần Quốc Hùng</p>
+        <p>Bà Hà Thị Phương</p>
+        <p class="addr">Phường Cát Lái<br>Thành phố Hồ Chí Minh</p>
+      </div>
+      <div>
+        <h3>Nhà gái</h3>
+        <p>Ông Đậu Xuân Hoài</p>
+        <p>Bà Phan Thị Hai</p>
+        <p class="addr">Thôn Thịnh Xá, xã Sơn Tiến<br>Tỉnh Hà Tĩnh</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:2rem">Trưởng nam &amp; út nữ</p>
+  </section>
+
+  <section>
+    <h2 class="kicker">Địa điểm</h2>
     <span class="rule"></span>
     <div class="block">
-      <h3 class="venue-name" id="venueName"></h3>
-      <p class="venue-line" id="street"></p>
-      <p class="venue-meta" id="address"></p>
+      <p class="venue-line">Nhà hàng</p>
+      <h3 class="venue-name">The Harvest</h3>
+      <p class="venue-meta">(Sảnh ngoài trời)</p>
+      <p class="venue-line">12a An Tư Công Chúa, Bình Khánh, An Khánh, Hồ Chí Minh</p>
     </div>
-    <div class="map"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="map"><iframe id="map" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="actions">
-      <a class="btn" id="directions" target="_blank" rel="noopener"></a>
-      <button class="btn" id="calendar" type="button"></button>
+      <a class="btn" id="directions" target="_blank" rel="noopener">Chỉ đường</a>
+      <button class="btn" id="calendar" type="button">Thêm vào lịch</button>
     </div>
   </section>
 
   <section>
-    <h2 class="script" id="dayTitle"></h2>
-    <p class="sub" id="dayDate"></p>
+    <h2 class="script">Ngày cưới</h2>
+    <p class="sub">Thứ Hai, 28 tháng 12, 2026</p>
     <span class="rule"></span>
-    <div class="schedule" id="schedule"></div>
+    <div class="schedule">
+      <p class="when">17:30</p>
+      <h3 class="item-title">Đón khách</h3>
+      <p class="item-copy">Đến dự buổi tiệc chung vui cùng gia đình chúng tôi.</p>
+      <p class="item-copy">Nhằm ngày 20 tháng 11 năm Bính Ngọ</p>
+    </div>
   </section>
 
   <section>
-    <h2 class="kicker" id="storyTitle"></h2>
-    <p class="sub" id="storySub"></p>
+    <h2 class="kicker">Trang phục</h2>
     <span class="rule"></span>
-    <div class="story" id="story"></div>
-  </section>
-
-  <section>
-    <h2 class="script" id="faqTitle"></h2>
-    <p class="sub" id="faqSub"></p>
-    <span class="rule"></span>
-    <div class="faq" id="faq"></div>
-  </section>
-
-  <section>
-    <h2 class="script" id="rsvpTitle"></h2>
-    <p class="sub" id="rsvpSub"></p>
-    <span class="rule"></span>
-    <form id="rsvp" novalidate>
-      <div>
-        <label id="lblName" for="pb-name"></label>
-        <input id="pb-name" type="text" required autocomplete="name">
-      </div>
-      <div>
-        <label id="lblEmail" for="pb-email"></label>
-        <input id="pb-email" type="email" required autocomplete="email">
-      </div>
-      <div>
-        <span class="lbl" id="lblAttend"></span>
-        <div class="choices">
-          <label><input type="radio" name="attending" value="confirmed" checked> <span id="optYes"></span></label>
-          <label><input type="radio" name="attending" value="declined"> <span id="optNo"></span></label>
-        </div>
-      </div>
-      <div>
-        <label id="lblGuests" for="pb-guests"></label>
-        <input id="pb-guests" type="number" min="1" max="20" value="1">
-      </div>
-      <div>
-        <label id="lblDiet" for="pb-dietary"></label>
-        <input id="pb-dietary" type="text">
-      </div>
-      <div>
-        <label id="lblMsg" for="pb-message"></label>
-        <textarea id="pb-message"></textarea>
-      </div>
-      <p class="form-error hidden" id="formError"></p>
-      <button class="send" id="send" type="submit"></button>
-    </form>
-    <div class="thanks hidden" id="thanks">
-      <h3 id="thanksTitle"></h3>
-      <p id="thanksBody"></p>
+    <div class="swatches" aria-hidden="true">
+      <i style="background:#1c1c1c"></i>
+      <i style="background:#6b5344"></i>
+      <i style="background:#2f4f3e"></i>
+      <i style="background:#8fa38a"></i>
+      <i style="background:#d8cfc4"></i>
+      <i style="background:#f4efe6"></i>
     </div>
   </section>
 
   <footer>
     <span class="rule"></span>
-    <p class="contact"><span id="contactLine"></span><br><a id="contactEmail" href="mailto:sarah@email.com"></a></p>
-    <h2 class="names"><span id="foot1"></span><span class="amp">&amp;</span><span id="foot2"></span></h2>
+    <p class="contact">Cảm ơn quý khách đã trở thành một phần quan trọng trong ngày đặc biệt này!</p>
+    <h2 class="names"><span>Minh Hoàng</span><span class="amp">&amp;</span><span>Diệu Vi</span></h2>
   </footer>
 </div>
 
 <audio id="audio" src="assets/music.mp3" loop preload="auto"></audio>
-
 <script>
-const WEDDING = {
-  name1: "Sarah",
-  name2: "Joey",
-  email: "sarah@email.com",
-  date: "2027-06-14T17:54:00",
-  deadline: "2027-03-14",
-  venue: "Villa San Giacomo",
-  city: "Positano",
-  street: "Via Santa Croce",
-  mapQuery: "Villa San Giacomo, Via Santa Croce, 16, 84017 Positano SA, Italy",
-  lat: 40.6294681,
-  lng: 14.4889399,
-  schedule: [
-    ["14:30", {en:"Ceremony", vi:"Lễ thành hôn"}, {en:"Vows, rings, and the moment we say yes.", vi:"Lời thề, nhẫn cưới, và khoảnh khắc chúng tôi nói lời đồng ý."}],
-    ["17:00", {en:"Dinner", vi:"Tiệc tối"}, {en:"A seated dinner with toasts from the people we love.", vi:"Bữa tiệc cùng những lời chúc từ những người thương yêu."}],
-    ["19:00", {en:"Party", vi:"Tiệc vui"}, {en:"Our first dance, then the floor is all yours.", vi:"Điệu nhảy đầu tiên của chúng tôi, rồi sàn nhảy thuộc về các bạn."}]
-  ],
-  story: [
-    ["2023-03-18", {en:"The Day We Met", vi:"Ngày chúng tôi gặp nhau"}, {en:"A rainy afternoon, one free seat in a cozy café, and a conversation that lasted three hours.", vi:"Một buổi chiều mưa, một chỗ trống trong quán cà phê, và cuộc trò chuyện kéo dài ba tiếng."}],
-    ["2024-01-01", {en:'Saying "I Love You"', vi:'Lần đầu nói "Anh yêu em"'}, {en:"Midnight on New Year's, surrounded by fireworks. Not planned, just right.", vi:"Giao thừa, giữa pháo hoa. Không định trước, nhưng rất đúng."}],
-    ["2025-09-10", {en:"The Proposal", vi:"Lời cầu hôn"}, {en:"An evening walk, our favorite bench, shaky hands, and an instant yes.", vi:"Một buổi tối dạo bộ, chiếc ghế yêu thích, bàn tay run, và một cái gật đầu ngay lập tức."}]
-  ],
-  faq: [
-    [{en:"Is there parking at the venue?", vi:"Có chỗ đậu xe tại địa điểm không?"}, {en:"Yes, parking is available at the site.", vi:"Có, địa điểm có chỗ đậu xe."}],
-    [{en:"What is the dress code?", vi:"Trang phục cần như thế nào?"}, {en:"We kindly request cocktail attire. Men: suits or dress pants with dress shirt. Women: dresses or formal separates.", vi:"Chúng tôi mong trang phục cocktail. Nam: vest hoặc quần âu với sơ mi. Nữ: váy hoặc trang phục trang trọng."}],
-    [{en:"Do you accommodate dietary restrictions?", vi:"Các bạn có đáp ứng chế độ ăn đặc biệt không?"}, {en:"Of course! Please let us know any dietary preferences or restrictions when you RSVP so we can arrange appropriate options.", vi:"Tất nhiên! Hãy cho chúng tôi biết khi xác nhận tham dự để sắp xếp món phù hợp."}],
-    [{en:"Can I bring a plus-one?", vi:"Tôi có thể dẫn theo một người không?"}, {en:"Yes, each guest is welcome to bring one plus-one. Please indicate this when you RSVP.", vi:"Có, mỗi khách có thể dẫn theo một người. Vui lòng ghi rõ khi xác nhận."}]
-  ]
-};
-
-const I18N = {
-  en: {
-    tap: "Tap the seal to open",
-    invite: "We joyfully invite you to our wedding",
-    countTitle: "Countdown",
-    countSub: "To the most special day of our lives",
-    units: [["Day","Days"],["Hour","Hours"],["Minute","Minutes"],["Second","Seconds"]],
-    venueTitle: "The Venue",
-    country: "Italy",
-    directions: "Get Directions",
-    calendar: "Add to Calendar",
-    dayTitle: "Wedding Day",
-    storyTitle: "Our Love Story",
-    storySub: "How it all began",
-    faqTitle: "Questions & Answers",
-    faqSub: "Good to Know",
-    rsvpTitle: "Confirm your presence",
-    rsvpBy: "Kindly respond by",
-    name: "Full Name", namePh: "Your name",
-    email: "Email", emailPh: "your.email@example.com",
-    attend: "Will you be attending?",
-    yes: "Joyfully Accept", no: "Regretfully Decline",
-    guests: "Number of Guests", guestsPh: "Including yourself",
-    diet: "Dietary Restrictions", dietPh: "e.g. vegetarian, vegan, allergies",
-    message: "Message (Optional)", messagePh: "Share a message or a note",
-    send: "Send RSVP", sending: "Sending…",
-    needName: "Please enter your name.",
-    needEmail: "Please enter a valid email.",
-    successTitle: "Thank you for your response!",
-    successBody: "We look forward to celebrating with you.",
-    dupTitle: "You have already responded",
-    dupBody: "We already have your reply. If you would like to change it, just get in touch.",
-    contact: "For any questions, please get in touch",
-    musicOn: "Mute music", musicOff: "Play music"
-  },
-  vi: {
-    tap: "Chạm vào dấu sáp để mở",
-    invite: "Trân trọng kính mời bạn đến dự lễ thành hôn của chúng tôi",
-    countTitle: "Đếm ngược",
-    countSub: "Đến ngày trọng đại của chúng tôi",
-    units: [["Ngày","Ngày"],["Giờ","Giờ"],["Phút","Phút"],["Giây","Giây"]],
-    venueTitle: "Địa điểm",
-    country: "Ý",
-    directions: "Chỉ đường",
-    calendar: "Thêm vào lịch",
-    dayTitle: "Ngày cưới",
-    storyTitle: "Chuyện tình yêu",
-    storySub: "Khởi đầu của chúng tôi",
-    faqTitle: "Hỏi & Đáp",
-    faqSub: "Thông tin cần biết",
-    rsvpTitle: "Xác nhận tham dự",
-    rsvpBy: "Vui lòng phản hồi trước ngày",
-    name: "Họ và tên", namePh: "Tên của bạn",
-    email: "Email", emailPh: "email@vidu.com",
-    attend: "Bạn có tham dự không?",
-    yes: "Hân hạnh nhận lời", no: "Rất tiếc không thể đến",
-    guests: "Số lượng khách", guestsPh: "Tính cả bạn",
-    diet: "Yêu cầu ăn uống", dietPh: "Ví dụ: chay, dị ứng",
-    message: "Lời nhắn (không bắt buộc)", messagePh: "Gửi lời chúc hoặc ghi chú",
-    send: "Gửi xác nhận", sending: "Đang gửi…",
-    needName: "Vui lòng nhập tên.",
-    needEmail: "Vui lòng nhập email hợp lệ.",
-    successTitle: "Cảm ơn bạn đã phản hồi!",
-    successBody: "Chúng tôi rất mong được chung vui cùng bạn.",
-    dupTitle: "Bạn đã phản hồi rồi",
-    dupBody: "Chúng tôi đã nhận được lời phản hồi. Nếu muốn thay đổi, hãy liên hệ với chúng tôi.",
-    contact: "Mọi thắc mắc xin vui lòng liên hệ",
-    musicOn: "Tắt nhạc", musicOff: "Bật nhạc"
-  }
-};
-
+const target = new Date("2026-12-28T17:30:00+07:00").getTime();
 const $ = id => document.getElementById(id);
-const target = new Date(WEDDING.date).getTime();
-let stored = localStorage.getItem("invite-lang");
-let lang = stored === "en" || stored === "vi" ? stored : "vi";
-let openedFaq = 0;
 let playing = false;
-let freshReply = false;
-
-const locale = () => lang === "vi" ? "vi-VN" : "en-US";
-const parts = iso => iso.slice(0,10).split("-").map(Number);
-function longDateOf(iso) {
-  const [y,m,d] = parts(iso);
-  return new Intl.DateTimeFormat(locale(), {month:"long", day:"numeric", year:"numeric"}).format(new Date(y, m-1, d));
-}
-function stripDate(iso) {
-  const [y,m,d] = parts(iso);
-  const p = n => String(n).padStart(2,"0");
-  return lang === "vi" ? `${p(d)}.${p(m)}.${y}` : `${p(m)}/${p(d)}/${y}`;
-}
-function clock(hhmm) {
-  const [h,m] = hhmm.split(":").map(Number);
-  if (lang === "vi") return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
-  const h12 = h % 12 || 12;
-  return `${h12}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`;
-}
-const plural = (n, pair) => n === 1 ? pair[0] : pair[1];
-
-function render() {
-  const t = I18N[lang];
-  document.documentElement.lang = lang;
-  document.title = `${WEDDING.name1} & ${WEDDING.name2} | ${lang === "vi" ? "Thiệp cưới" : "Invitation"}`;
-  $("tapHint").textContent = t.tap;
-  $("langCode").textContent = lang;
-  $("langFlag").textContent = lang === "vi" ? "🇻🇳" : "🇬🇧";
-  document.querySelectorAll(".lang-menu button").forEach(b => b.setAttribute("aria-current", b.dataset.lang === lang ? "true" : "false"));
-  $("inviteLine").textContent = t.invite;
-  $("name1").textContent = $("foot1").textContent = WEDDING.name1;
-  $("name2").textContent = $("foot2").textContent = WEDDING.name2;
-  $("stamp").textContent = stripDate(WEDDING.date);
-  $("venueShort").textContent = WEDDING.venue;
-  $("city").textContent = WEDDING.city;
-  $("countTitle").textContent = t.countTitle;
-  $("countSub").textContent = t.countSub;
-  $("venueTitle").textContent = t.venueTitle;
-  $("venueName").textContent = WEDDING.venue;
-  $("street").textContent = WEDDING.street;
-  $("address").textContent = `16, 84017 SA, ${t.country}`;
-  $("directions").textContent = t.directions;
-  $("directions").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(WEDDING.mapQuery);
-  $("calendar").textContent = t.calendar;
-  $("dayTitle").textContent = t.dayTitle;
-  $("dayDate").textContent = longDateOf(WEDDING.date);
-  $("storyTitle").textContent = t.storyTitle;
-  $("storySub").textContent = t.storySub;
-  $("faqTitle").textContent = t.faqTitle;
-  $("faqSub").textContent = t.faqSub;
-  $("rsvpTitle").textContent = t.rsvpTitle;
-  $("rsvpSub").textContent = `${t.rsvpBy} ${longDateOf(WEDDING.deadline)}`;
-  $("lblName").textContent = t.name; $("pb-name").placeholder = t.namePh;
-  $("lblEmail").textContent = t.email; $("pb-email").placeholder = t.emailPh;
-  $("lblAttend").textContent = t.attend;
-  $("optYes").textContent = t.yes; $("optNo").textContent = t.no;
-  $("lblGuests").textContent = t.guests; $("pb-guests").placeholder = t.guestsPh;
-  $("lblDiet").textContent = t.diet; $("pb-dietary").placeholder = t.dietPh;
-  $("lblMsg").textContent = t.message; $("pb-message").placeholder = t.messagePh;
-  $("send").textContent = t.send;
-  $("contactLine").textContent = t.contact;
-  $("contactEmail").textContent = WEDDING.email;
-  $("music").setAttribute("aria-label", playing ? t.musicOn : t.musicOff);
-
-  $("schedule").replaceChildren(...WEDDING.schedule.flatMap((row, i) => {
-    const node = document.createElement("div");
-    node.innerHTML = `<p class="when"></p><h3 class="item-title"></h3><p class="item-copy"></p>`;
-    node.querySelector(".when").textContent = clock(row[0]);
-    node.querySelector(".item-title").textContent = row[1][lang];
-    node.querySelector(".item-copy").textContent = row[2][lang];
-    if (!i) return [node];
-    const line = document.createElement("span");
-    line.className = "vline";
-    return [line, node];
-  }));
-
-  $("story").replaceChildren(...WEDDING.story.flatMap((row, i) => {
-    const node = document.createElement("div");
-    node.innerHTML = `<p class="story-date"></p><h3 class="item-title"></h3><p class="item-copy"></p>`;
-    node.querySelector(".story-date").textContent = longDateOf(row[0]);
-    node.querySelector(".item-title").textContent = row[1][lang];
-    node.querySelector(".item-copy").textContent = row[2][lang];
-    if (!i) return [node];
-    const line = document.createElement("span");
-    line.className = "hline";
-    return [line, node];
-  }));
-
-  $("faq").replaceChildren(...WEDDING.faq.map((row, i) => {
-    const item = document.createElement("div");
-    item.className = "faq-item" + (i === openedFaq ? " open" : "");
-    item.innerHTML = `<button type="button"><span></span><span class="plus">+</span></button><div class="faq-panel"><div><p></p></div></div>`;
-    item.querySelector("button span").textContent = row[0][lang];
-    item.querySelector("p").textContent = row[1][lang];
-    item.querySelector("button").onclick = () => {
-      openedFaq = item.classList.contains("open") ? -1 : i;
-      document.querySelectorAll(".faq-item").forEach((el, n) => el.classList.toggle("open", n === openedFaq));
-    };
-    return item;
-  }));
-
-  const saved = localStorage.getItem("invite-rsvp");
-  $("rsvp").classList.toggle("hidden", !!saved);
-  $("thanks").classList.toggle("hidden", !saved);
-  if (saved) {
-    $("thanksTitle").textContent = freshReply ? t.successTitle : t.dupTitle;
-    $("thanksBody").textContent = freshReply ? t.successBody : t.dupBody;
-  }
-  tick();
-}
+const mapQuery = "Nhà hàng The Harvest, 12a An Tư Công Chúa, Bình Khánh, An Khánh, Hồ Chí Minh";
 
 function tick() {
-  const t = I18N[lang];
-  const left = Math.max(0, target - Date.now());
-  const s = Math.floor(left / 1000);
-  const days = Math.floor(s / 86400);
-  const hours = Math.floor(s % 86400 / 3600);
-  const mins = Math.floor(s % 3600 / 60);
-  const secs = s % 60;
-  $("cdD").textContent = days; $("cdH").textContent = hours;
-  $("cdM").textContent = mins; $("cdS").textContent = secs;
-  $("cdDl").textContent = plural(days, t.units[0]);
-  $("cdHl").textContent = plural(hours, t.units[1]);
-  $("cdMl").textContent = plural(mins, t.units[2]);
-  $("cdSl").textContent = plural(secs, t.units[3]);
+  const s = Math.max(0, target - Date.now()) / 1000;
+  $("cdD").textContent = Math.floor(s / 86400);
+  $("cdH").textContent = Math.floor(s % 86400 / 3600);
+  $("cdM").textContent = Math.floor(s % 3600 / 60);
+  $("cdS").textContent = Math.floor(s % 60);
+}
+
+function setMusic(on) {
+  playing = on;
+  $("iconOn").classList.toggle("hidden", !on);
+  $("iconOff").classList.toggle("hidden", on);
+  $("music").setAttribute("aria-label", on ? "Tắt nhạc" : "Bật nhạc");
+  if (on) $("audio").play().catch(() => setMusic(false));
+  else $("audio").pause();
 }
 
 function openOnce() {
@@ -651,80 +331,24 @@ function openOnce() {
   }, 3600);
 }
 
-function setMusic(on) {
-  playing = on;
-  $("iconOn").classList.toggle("hidden", !on);
-  $("iconOff").classList.toggle("hidden", on);
-  $("music").setAttribute("aria-label", I18N[lang][on ? "musicOn" : "musicOff"]);
-  if (on) $("audio").play().catch(() => setMusic(false));
-  else $("audio").pause();
-}
-
 $("cover").addEventListener("click", (e) => { e.preventDefault(); openOnce(); });
 $("music").onclick = () => setMusic($("audio").paused);
-
-$("langBtn").onclick = (e) => {
-  e.stopPropagation();
-  const open = $("lang").classList.toggle("open");
-  $("langBtn").setAttribute("aria-expanded", open ? "true" : "false");
-};
-document.querySelectorAll(".lang-menu button").forEach(b => b.onclick = () => {
-  lang = b.dataset.lang;
-  localStorage.setItem("invite-lang", lang);
-  $("lang").classList.remove("open");
-  $("langBtn").setAttribute("aria-expanded", "false");
-  render();
-});
-document.addEventListener("click", () => {
-  $("lang").classList.remove("open");
-  $("langBtn").setAttribute("aria-expanded", "false");
-});
-
+$("directions").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
+$("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&z=16&output=embed";
 $("calendar").onclick = () => {
   const ics = [
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sarah & Joey//Wedding//EN","BEGIN:VEVENT",
-    "DTSTART:20270614T143000","DTEND:20270614T210000",
-    "SUMMARY:Sarah & Joey — Wedding",
-    "LOCATION:" + WEDDING.mapQuery,
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Minh Hoang & Dieu Vi//Wedding//VI","BEGIN:VEVENT",
+    "DTSTART:20261228T173000","DTEND:20261228T210000",
+    "SUMMARY:Minh Hoàng & Diệu Vi — Lễ thành hôn",
+    "LOCATION:" + mapQuery,
     "END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
-  a.download = "sarah-joey-wedding.ics";
+  a.download = "minh-hoang-dieu-vi.ics";
   a.click();
 };
-
-$("rsvp").onsubmit = (e) => {
-  e.preventDefault();
-  const t = I18N[lang];
-  const name = $("pb-name").value.trim();
-  const email = $("pb-email").value.trim();
-  const err = $("formError");
-  if (!name) { err.textContent = t.needName; err.classList.remove("hidden"); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t.needEmail; err.classList.remove("hidden"); return; }
-  err.classList.add("hidden");
-  $("send").disabled = true;
-  $("send").textContent = t.sending;
-  const entry = {
-    name, email,
-    attending: new FormData($("rsvp")).get("attending"),
-    guests: $("pb-guests").value,
-    dietary: $("pb-dietary").value.trim(),
-    message: $("pb-message").value.trim(),
-    at: new Date().toISOString()
-  };
-  localStorage.setItem("invite-rsvp", JSON.stringify(entry));
-  freshReply = true;
-  setTimeout(() => {
-    $("rsvp").classList.add("hidden");
-    $("thanks").classList.remove("hidden");
-    $("thanksTitle").textContent = t.successTitle;
-    $("thanksBody").textContent = t.successBody;
-  }, 450);
-};
-
-$("map").src = `https://maps.google.com/maps?q=${WEDDING.lat},${WEDDING.lng}&z=15&output=embed`;
-render();
+tick();
 setInterval(tick, 1000);
 </script>
 </body>
