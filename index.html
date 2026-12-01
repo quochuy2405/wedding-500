@@ -7,67 +7,89 @@
 <meta name="description" content="Trân trọng kính mời đến lễ thành hôn của Minh Hoàng và Diệu Vi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@500;600&family=Reenie+Beanie&family=Tenor+Sans&display=swap" rel="stylesheet">
 <style>
+  /* New Icon Script is a licensed font: drop the file at assets/NewIconScript.woff2 (or .ttf/.otf) */
+  @font-face {
+    font-family:"New Icon Script"; font-display:swap;
+    src:local("New Icon Script"), local("NewIconScript"), url("assets/NewIconScript.woff2") format("woff2"), url("assets/NewIconScript.ttf") format("truetype"), url("assets/NewIconScript.otf") format("opentype");
+  }
   :root {
-    --c0:#f6f1e7; --c1:#3f5136; --c2:#1e2b1c; --c3:#7a5c45; --c4:#f3eee4;
-    --c5:#fffaf3; --c6:#efe6d6; --c7:#243224; --c8:#e4d5c2; --c9:#8d6b45; --c10:#5c4636;
-    --font-body:"Cormorant Garamond", Georgia, serif;
-    --font-display:"Dancing Script", cursive;
+    --c0:#f6f1e7; --c1:#34421f; --c2:#1e2b1c; --c3:#4a5733; --c4:#f3eee4;
+    --c5:#fffaf3; --c6:#efe6d6; --c7:#2b3a1c; --c8:#e4d5c2; --c9:#7d8762; --c10:#5c4636;
+    --font-body:"Times New Roman", Times, Tinos, serif;
+    --font-display:"New Icon Script", "Dancing Script", cursive;
+    --font-num:"Tenor Sans", "Times New Roman", serif;
     --ease:cubic-bezier(.22,1,.36,1);
+    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4 1' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.1'%3E%3CfeDistantLight azimuth='60' elevation='74'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --mottle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body {
     margin:0; background:var(--c4); color:var(--c7);
-    font-family:var(--font-body); font-size:16px; line-height:1.5;
+    font-family:var(--font-body); font-size:18px; line-height:1.5;
     text-align:center; user-select:none;
   }
   body.locked { overflow:hidden; }
   button, input, textarea, a { user-select:auto; }
   img { max-width:100%; }
 
-  .page { position:relative; min-height:100dvh; opacity:0; transition:opacity .5s; }
-  body.open .page { opacity:1; }
+  .page { position:relative; min-height:100dvh; opacity:0; filter:blur(10px); transition:opacity 1.6s ease, filter 1.8s ease; }
+  body.open .page { opacity:1; filter:none; }
 
   #cover {
     position:fixed; inset:0; z-index:100; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
-    background:#efe8dc;
-    transition:opacity .7s var(--ease), visibility .7s;
+    background:var(--mottle), var(--paper) #efe8dc; background-blend-mode:normal, multiply;
+    transition:opacity 1.6s ease, filter 1.6s ease, visibility 1.6s;
   }
-  #cover.gone { opacity:0; visibility:hidden; pointer-events:none; }
+  #cover.gone { opacity:0; filter:blur(14px); visibility:hidden; pointer-events:none; }
   .env { position:absolute; inset:0; width:100%; height:100%; perspective:1400px; }
-  .env-back { position:absolute; inset:0; background:#e6dccb; }
+  .env-back { position:absolute; inset:0; background:var(--mottle), var(--paper) #e6dccb; background-blend-mode:normal, multiply; box-shadow:inset 0 0 6rem rgba(70,50,30,.18); }
   .letter {
     position:absolute; left:8%; right:8%; top:18%; height:46%; z-index:1;
-    background:#fbf7f0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12em; text-align:center;
+    background:var(--paper) #fdfaf4; background-blend-mode:multiply; box-shadow:0 0 .6rem rgba(60,40,20,.12);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12em; text-align:center;
     color:#2f4a32; font-family:var(--font-display); font-size:clamp(2.6rem, 10vw, 4.6rem); line-height:1.05;
-    transition:transform .9s .4s var(--ease);
+    transition:transform 1.8s cubic-bezier(.45,.05,.25,1) 2.6s;
   }
   .letter span:last-child { font-size:.78em; }
   .letter span:empty { display:none; }
-  #cover.playing .letter { transform:translateY(-62%); }
-  .pocket { position:absolute; inset:0; z-index:2; pointer-events:none;
-    background:linear-gradient(to top right, #efe4d4 50%, transparent 50.4%) left/50.3% 100% no-repeat,
-               linear-gradient(to top left, #e7dccb 50%, transparent 50.4%) right/50.3% 100% no-repeat; }
-  .pocket::after { content:""; position:absolute; left:0; right:0; bottom:0; height:56%; background:#f4ebdd; clip-path:polygon(0 100%, 50% 2%, 100% 100%); }
+  #cover.playing .letter { transform:translateY(-8%) scale(1.05); }
+  /* clip on pseudo-elements so the parent's drop-shadow (fold shadow) is not clipped away */
+  .pocket { position:absolute; inset:0; z-index:3; pointer-events:none; transform-origin:bottom center; transition:transform 2s cubic-bezier(.45,.05,.25,1) 1.3s; filter:drop-shadow(0 -1px 2px rgba(60,40,20,.2)); }
+  .side { position:absolute; inset:0; z-index:2; pointer-events:none; filter:drop-shadow(0 0 3px rgba(60,40,20,.22));
+    transition:transform 2s cubic-bezier(.45,.05,.25,1) 1.3s; }
+  .side.l { transform-origin:left center; }
+  .side.r { transform-origin:right center; }
+  .side::before { content:""; position:absolute; inset:0; background:var(--mottle), var(--paper) #ebe0cf; background-blend-mode:normal, multiply; }
+  .side.l::before { clip-path:polygon(0 0, 55% 50%, 0 100%); background-color:#ece2d1; }
+  .side.r::before { clip-path:polygon(100% 0, 45% 50%, 100% 100%); background-color:#e8dcca; }
+  #cover.playing .pocket { transform:rotateX(-175deg); }
+  #cover.playing .side.l { transform:rotateY(-175deg); }
+  #cover.playing .side.r { transform:rotateY(175deg); }
+  .pocket::after { content:""; position:absolute; left:0; right:0; bottom:0; height:56%; clip-path:polygon(0 100%, 50% 2%, 100% 100%);
+    background:linear-gradient(to bottom, rgba(255,255,255,.25), transparent 40%), var(--mottle), var(--paper) #f4ebdd; background-blend-mode:normal, normal, multiply;
+    filter:drop-shadow(0 -1px 2px rgba(60,40,20,.18)); }
   .flap {
-    position:absolute; left:0; right:0; top:0; height:58%; z-index:3;
-    background:#f7f1e6; clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top center;
-    transition:transform .7s var(--ease), z-index 0s .35s;
+    position:absolute; left:0; right:0; top:0; height:58%; z-index:4; transform-origin:top center;
+    filter:drop-shadow(0 3px 4px rgba(60,40,20,.22));
+    transition:transform 2s cubic-bezier(.45,.05,.25,1) .5s, z-index 0s 1.5s;
   }
+  .flap::before { content:""; position:absolute; inset:0; clip-path:polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(to bottom, transparent 55%, rgba(80,55,30,.08)), var(--mottle), var(--paper) #f7f1e6; background-blend-mode:normal, normal, multiply; }
   #cover.playing .flap { transform:rotateX(180deg); z-index:0; }
   .seal {
-    position:absolute; left:50%; top:52%; z-index:4; width:min(46vw, 220px); height:min(46vw, 220px);
+    position:absolute; left:50%; top:52%; z-index:5; width:min(46vw, 220px); height:min(46vw, 220px);
     transform:translate(-50%, -52%); filter:drop-shadow(0 12px 10px rgba(40,28,16,.28));
-    transition:opacity .3s, transform .3s;
+    transition:opacity .7s ease, transform .7s ease;
   }
   .seal svg { width:100%; height:100%; display:block; }
   #cover.playing .seal { opacity:0; transform:translate(-50%, -52%) scale(.55); }
   #tapHint {
-    position:absolute; left:0; right:0; bottom:2rem; margin:0; z-index:5;
-    font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#7c7268;
+    position:absolute; left:0; right:0; bottom:2rem; margin:0; z-index:6;
+    font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#5d6448;
     animation:gentle-float 2.8s ease-in-out infinite;
     transition:opacity 2s;
   }
@@ -89,7 +111,7 @@
     padding:4rem 1.5rem 3.5rem;
   }
   .eyebrow {
-    max-width:20rem; margin:0; font-size:12px; font-weight:500;
+    max-width:20rem; margin:0; font-size:17px; font-weight:400;
     letter-spacing:.28em; text-transform:uppercase; line-height:1.625;
     color:color-mix(in srgb, var(--c7) 85%, transparent);
   }
@@ -134,27 +156,28 @@
     font-size:2.6em; line-height:1; padding-top:.2em;
     color:color-mix(in srgb, var(--c2) 70%, transparent); transform:rotate(-2deg);
   }
-  .place { margin-top:1.35rem; font-weight:500; letter-spacing:.28em; text-transform:uppercase; font-size:13px; }
+  .place { margin-top:1.35rem; font-size:18px; }
   .place span { display:block; }
-  .place .city { margin-top:.15rem; opacity:.7; }
+  .place .city { margin-top:.15rem; font-style:italic; }
+  .place .venue { font-family:var(--font-display); font-size:2.4rem; font-weight:600; letter-spacing:0; text-transform:none; line-height:1.1; color:var(--c7); }
 
   .kicker {
-    margin:0; font-size:.95rem; font-weight:500; letter-spacing:.28em;
+    margin:0; font-size:1.25rem; font-weight:400; letter-spacing:.06em;
     text-transform:uppercase; color:var(--c7); font-family:var(--font-body);
   }
   .script {
     margin:0; font-family:var(--font-display); font-weight:400; font-size:3rem;
     line-height:1.05; color:var(--c7);
   }
-  .sub { margin:.75rem 0 0; font-size:1.125rem; font-style:italic; line-height:1.35; color:var(--c3); }
+  .sub { margin:.75rem 0 0; font-size:1.25rem; font-style:italic; line-height:1.35; color:var(--c3); }
   .rule {
     display:block; width:3rem; height:1px; margin:1.5rem auto 0;
     background:color-mix(in srgb, var(--c9) 70%, transparent);
   }
   .block { max-width:24rem; margin:2.5rem auto 0; }
-  .venue-name { margin:0; font-family:var(--font-display); font-size:3rem; line-height:1.15; font-weight:400; color:var(--c7); }
-  .venue-line { margin:.9rem 0 0; font-size:1.125rem; color:color-mix(in srgb, var(--c1) 85%, transparent); }
-  .venue-meta { margin:.15rem 0 0; font-size:1.125rem; color:var(--c3); }
+  .venue-name { margin:.2rem 0; font-family:var(--font-display); font-size:3.4rem; line-height:1.15; font-weight:400; color:var(--c7); }
+  .venue-line { margin:.9rem 0 0; font-size:1.2rem; color:color-mix(in srgb, var(--c1) 85%, transparent); }
+  .venue-meta { margin:.15rem 0 0; font-size:1.2rem; font-style:italic; color:var(--c3); }
   .map {
     max-width:24rem; margin:2.5rem auto 0; height:14rem; padding:6px; background:var(--c5); overflow:hidden;
   }
@@ -164,26 +187,25 @@
     display:inline-flex; align-items:center; justify-content:center; width:16rem; max-width:100%;
     padding:1rem 2rem; border:1px solid color-mix(in srgb, var(--c1) 70%, transparent);
     background:transparent; color:var(--c1); text-decoration:none; cursor:pointer;
-    font-family:var(--font-body); font-size:12px; font-weight:500;
-    letter-spacing:.28em; text-transform:uppercase;
+    font-family:var(--font-body); font-size:15px; font-weight:400;
+    letter-spacing:.06em; text-transform:uppercase;
     transition:background .2s, color .2s;
   }
   .btn:hover { background:var(--c1); color:var(--c0); }
 
   .count { margin-top:2.5rem; display:flex; align-items:flex-start; justify-content:center; }
   .unit { width:4.25rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
-  .unit b { font-size:3rem; font-weight:300; line-height:1; font-variant-numeric:tabular-nums; }
-  .unit span { font-size:10px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--c1); }
+  .unit b { font-family:var(--font-num); font-size:2.7rem; font-weight:400; line-height:1; font-variant-numeric:tabular-nums; }
+  .unit span { font-size:14px; font-weight:400; letter-spacing:.06em; text-transform:uppercase; color:var(--c1); }
   .colon { padding:0 .15rem; font-size:2.25rem; font-weight:300; line-height:1; color:var(--c9); }
 
   .schedule, .story { max-width:20rem; margin:2.5rem auto 0; display:flex; flex-direction:column; align-items:center; }
   .story { max-width:24rem; }
-  .when { margin:0; font-size:2.25rem; font-weight:300; line-height:1; font-variant-numeric:tabular-nums; color:var(--c7); }
   .item-title {
-    margin:.75rem 0 0; font-size:.8rem; font-weight:500; letter-spacing:.28em;
+    margin:.75rem 0 0; font-size:1.15rem; font-weight:700; letter-spacing:.02em;
     text-transform:uppercase; color:var(--c7);
   }
-  .item-copy { margin:.5rem 0 0; font-size:1.125rem; line-height:1.35; color:var(--c3); white-space:pre-line; }
+  .item-copy { margin:.5rem 0 0; font-size:1.2rem; line-height:1.35; color:var(--c3); white-space:pre-line; }
   .vline { display:block; width:1px; height:2rem; margin:1.75rem 0; background:color-mix(in srgb, var(--c9) 50%, transparent); }
   .story-date { margin:0; font-family:var(--font-display); font-size:2.25rem; line-height:1.15; color:var(--c7); font-weight:400; }
   .story .item-copy { margin-top:.75rem; line-height:1.65; }
@@ -193,20 +215,24 @@
   .print { margin:0; background:#fffaf3; padding:.4rem .4rem .65rem; box-shadow:0 .7rem 1.3rem -.7rem rgba(50,36,18,.32); }
   .print img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
   .print.wide { grid-column:1 / -1; }
-  .print.wide img { aspect-ratio:4/5; }
+  .print.wide img { aspect-ratio:2/3; }
   .families { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem 1rem; max-width:36rem; margin:2.5rem auto 0; }
-  .families h3 { margin:0 0 .7rem; font-size:.78rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; }
-  .families p { margin:.15rem 0; font-size:1.05rem; line-height:1.45; color:var(--c1); }
-  .families .addr { margin-top:.55rem; color:var(--c3); font-style:italic; }
+  .families h3 { margin:0 0 .5rem; font-size:1.1rem; font-weight:400; font-style:italic; text-transform:uppercase; }
+  .families .up { text-transform:uppercase; }
+  .families p { margin:.1rem 0; font-size:1.1rem; line-height:1.45; color:var(--c1); }
+  .families .addr { margin-top:.35rem; color:var(--c3); font-style:italic; }
   .swatches { display:flex; justify-content:center; gap:.55rem; margin-top:1.1rem; }
   .swatches i { width:1.35rem; height:1.35rem; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
 
   .hidden { display:none !important; }
   footer { position:relative; z-index:1; background:var(--c4); padding:2rem 1.5rem 6rem; display:flex; flex-direction:column; align-items:center; }
   footer .rule { margin-bottom:3.5rem; }
-  .contact { margin:0; max-width:22rem; font-size:1.125rem; font-style:italic; line-height:1.55; color:color-mix(in srgb, var(--c1) 85%, transparent); }
+  .contact { margin:0; max-width:22rem; font-size:1.25rem; font-style:italic; line-height:1.55; color:color-mix(in srgb, var(--c1) 85%, transparent); }
   footer .names { margin-top:2.5rem; }
-  .eyebrow, .kicker, .btn, .place, .item-title, .unit span { letter-spacing:.14em; }
+  .eyebrow, .kicker, .btn, .unit span { letter-spacing:.06em; }
+  .rank { display:flex; justify-content:center; align-items:center; gap:1.5rem; margin:2rem 0 0; font-size:1.2rem; text-transform:uppercase; }
+  .rank i { width:1px; height:1.8rem; background:var(--c7); }
+  .bigdate { margin:.4rem 0 0; font-family:var(--font-num); font-size:2.9rem; line-height:1.15; color:var(--c7); white-space:nowrap; }
 
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -220,35 +246,57 @@
   <div class="env" aria-hidden="true">
     <div class="env-back"></div>
     <div class="letter"><span>Kính mời</span><span id="letterTo"></span></div>
+    <div class="side l"></div>
+    <div class="side r"></div>
     <div class="pocket"></div>
     <div class="flap"></div>
     <div class="seal">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
-          <radialGradient id="wax" cx="34%" cy="28%" r="72%">
-            <stop offset="0%" stop-color="#8aa36e"/>
-            <stop offset="38%" stop-color="#4a6240"/>
-            <stop offset="72%" stop-color="#2c3c26"/>
-            <stop offset="100%" stop-color="#162014"/>
-          </radialGradient>
-          <radialGradient id="well" cx="42%" cy="36%" r="62%">
-            <stop offset="0%" stop-color="#3a4c30"/>
-            <stop offset="78%" stop-color="#24321e"/>
-            <stop offset="100%" stop-color="#182216"/>
-          </radialGradient>
+          <!-- organic poured edge -->
+          <filter id="pour" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="11" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <!-- gray drawing = height map; light it like glossy wax -->
+          <filter id="waxlit" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="grain"/>
+            <feComposite in="lum" in2="grain" operator="arithmetic" k2="1" k3=".05" result="lumg"/>
+            <feGaussianBlur in="lumg" stdDeviation="2" result="h"/>
+            <feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1" lighting-color="#4d6a3f" result="diff">
+              <feDistantLight azimuth="235" elevation="55"/>
+            </feDiffuseLighting>
+            <feSpecularLighting in="h" surfaceScale="6" specularConstant=".65" specularExponent="34" lighting-color="#e9f0dc" result="spec">
+              <fePointLight x="55" y="35" z="120"/>
+            </feSpecularLighting>
+            <feComposite in="diff" in2="spec" operator="arithmetic" k2="1" k3=".7" result="lit"/>
+            <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+          </filter>
         </defs>
-        <circle cx="100" cy="104" r="78" fill="#141c12"/>
-        <circle cx="100" cy="102" r="76" fill="url(#wax)"/>
-        <circle cx="100" cy="102" r="62" fill="none" stroke="#9aaf84" stroke-width="2" opacity=".22"/>
-        <circle cx="101" cy="106" r="48" fill="#1a2616"/>
-        <circle cx="100" cy="104" r="46" fill="url(#well)"/>
-        <circle cx="100" cy="104" r="46" fill="none" stroke="#9aaf84" stroke-width="1.4" opacity=".28"/>
-        <circle cx="100" cy="104" r="40" fill="none" stroke="#121a10" stroke-width="2.2" opacity=".35"/>
-        <path fill="#121a10" d="M100 124c-14-12-26-20-22-32 4-10 16-8 22 2 6-10 18-12 22-2 4 12-8 20-22 32z"/>
-        <path fill="#567048" d="M100 121c-13-11-24-18-20-29 3-9 15-7 20 2 5-9 17-11 20-2 4 11-7 18-20 29z"/>
-        <path fill="#c9d7b4" opacity=".35" d="M92 96c2-6 8-8 12-4-6 0-10 1-12 4z"/>
-        <ellipse cx="74" cy="62" rx="24" ry="11" fill="#fff" opacity=".22" transform="rotate(-32 74 62)"/>
-        <ellipse cx="86" cy="70" rx="8" ry="4" fill="#fff" opacity=".18" transform="rotate(-28 86 70)"/>
+        <g filter="url(#waxlit)">
+          <circle cx="100" cy="102" r="78" fill="#fff" filter="url(#pour)"/>
+          <circle cx="100" cy="104" r="55" fill="#d8d8d8"/>
+          <circle cx="100" cy="104" r="51" fill="#8c8c8c"/>
+          <circle cx="100" cy="104" r="47" fill="none" stroke="#bdbdbd" stroke-width="1.2" stroke-dasharray="1.5 3"/>
+          <g fill="#e6e6e6">
+          <ellipse cx="87.0" cy="139.7" rx="3.4" ry="7.5" transform="rotate(225 87.0 139.7)"/>
+          <ellipse cx="75.6" cy="133.1" rx="3.4" ry="7.5" transform="rotate(245 75.6 133.1)"/>
+          <ellipse cx="67.1" cy="123.0" rx="3.4" ry="7.5" transform="rotate(265 67.1 123.0)"/>
+          <ellipse cx="62.6" cy="110.6" rx="3.4" ry="7.5" transform="rotate(285 62.6 110.6)"/>
+          <ellipse cx="62.6" cy="97.4" rx="3.4" ry="7.5" transform="rotate(305 62.6 97.4)"/>
+          <ellipse cx="67.1" cy="85.0" rx="3.4" ry="7.5" transform="rotate(325 67.1 85.0)"/>
+          <ellipse cx="75.6" cy="74.9" rx="3.4" ry="7.5" transform="rotate(345 75.6 74.9)"/>
+          <ellipse cx="113.0" cy="139.7" rx="3.4" ry="7.5" transform="rotate(135 113.0 139.7)"/>
+          <ellipse cx="124.4" cy="133.1" rx="3.4" ry="7.5" transform="rotate(115 124.4 133.1)"/>
+          <ellipse cx="132.9" cy="123.0" rx="3.4" ry="7.5" transform="rotate(95 132.9 123.0)"/>
+          <ellipse cx="137.4" cy="110.6" rx="3.4" ry="7.5" transform="rotate(75 137.4 110.6)"/>
+          <ellipse cx="137.4" cy="97.4" rx="3.4" ry="7.5" transform="rotate(55 137.4 97.4)"/>
+          <ellipse cx="132.9" cy="85.0" rx="3.4" ry="7.5" transform="rotate(35 132.9 85.0)"/>
+          <ellipse cx="124.4" cy="74.9" rx="3.4" ry="7.5" transform="rotate(15 124.4 74.9)"/>
+        </g>
+          <text x="100" y="114" text-anchor="middle" font-size="30" fill="#f0f0f0" style="font-family:var(--font-display)">H&amp;V</text>
+        </g>
       </svg>
     </div>
   </div>
@@ -276,7 +324,7 @@
         </div>
       </div>
     </div>
-    <p class="place"><span>The Harvest</span><span class="city">Hồ Chí Minh</span></p>
+    <p class="place"><span class="venue">The Harvest</span><span class="city">Hồ Chí Minh</span></p>
   </section>
 
   <section>
@@ -311,25 +359,25 @@
     <div class="families">
       <div>
         <h3>Nhà trai</h3>
-        <p>Ông Trần Quốc Hùng</p>
-        <p>Bà Hà Thị Phương</p>
+        <p>Ông <span class="up">Trần Quốc Hùng</span></p>
+        <p>Bà <span class="up">Hà Thị Phương</span></p>
         <p class="addr">Phường Cát Lái<br>Thành phố Hồ Chí Minh</p>
       </div>
       <div>
         <h3>Nhà gái</h3>
-        <p>Ông Đậu Xuân Hoài</p>
-        <p>Bà Phan Thị Hai</p>
+        <p>Ông <span class="up">Đậu Xuân Hoài</span></p>
+        <p>Bà <span class="up">Phan Thị Hải</span></p>
         <p class="addr">Thôn Thịnh Xá, xã Sơn Tiến<br>Tỉnh Hà Tĩnh</p>
       </div>
     </div>
-    <p class="sub" style="margin-top:2rem">Trưởng nam &amp; út nữ</p>
+    <p class="rank"><span>Trưởng nam</span><i></i><span>Út nữ</span></p>
   </section>
 
   <section>
     <h2 class="kicker">Địa điểm</h2>
     <span class="rule"></span>
     <div class="block">
-      <p class="venue-line">Nhà hàng</p>
+      <p class="venue-meta">Nhà hàng</p>
       <h3 class="venue-name">The Harvest</h3>
       <p class="venue-meta">(Sảnh ngoài trời)</p>
       <p class="venue-line">12a An Tư Công Chúa, Bình Khánh, An Khánh, Hồ Chí Minh</p>
@@ -343,13 +391,12 @@
 
   <section>
     <h2 class="script">Ngày cưới</h2>
-    <p class="sub">Thứ Hai, 28 tháng 12, 2026</p>
     <span class="rule"></span>
     <div class="schedule">
-      <p class="when">17:30</p>
-      <h3 class="item-title">Đón khách</h3>
-      <p class="item-copy">Đến dự buổi tiệc chung vui cùng gia đình chúng tôi.</p>
-      <p class="item-copy">Nhằm ngày 20 tháng 11 năm Bính Ngọ</p>
+      <p class="item-copy" style="margin-top:0">Đến dự buổi tiệc chung vui cùng gia đình chúng tôi.</p>
+      <h3 class="item-title" style="margin-top:1.5rem">ĐÓN KHÁCH VÀO LÚC 17 GIỜ 30 - THỨ 2</h3>
+      <p class="bigdate">28 . 12 . 2026</p>
+      <p class="item-copy" style="font-style:italic">(Nhằm ngày 20 tháng 11 năm Bính Ngọ)</p>
     </div>
   </section>
 
@@ -409,7 +456,7 @@ function openOnce() {
     document.body.classList.remove("locked");
     $("strip").classList.add("in");
     $("audio").play().then(() => setMusic(true)).catch(() => {});
-  }, 1700);
+  }, 5000);
 }
 
 const guest = (new URLSearchParams(location.search).get("to") || "").trim();
