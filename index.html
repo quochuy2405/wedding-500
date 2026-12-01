@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
   :root {
-    --c0:#330516; --c1:#E8D7C4; --c2:#2E0A14; --c3:#BBA8A6; --c4:#330516;
-    --c5:#F4EDE3; --c6:#F6EEE4; --c7:#F3E8DA; --c8:#DCCBBA; --c9:#C9B28C; --c10:#6B4A4F;
+    --c0:#f6f1e7; --c1:#3f5136; --c2:#1e2b1c; --c3:#7a5c45; --c4:#f3eee4;
+    --c5:#fffaf3; --c6:#efe6d6; --c7:#243224; --c8:#e4d5c2; --c9:#8d6b45; --c10:#5c4636;
     --font-body:"Cormorant Garamond", Georgia, serif;
     --font-display:"Dancing Script", cursive;
     --ease:cubic-bezier(.22,1,.36,1);
@@ -31,15 +31,40 @@
   body.open .page { opacity:1; }
 
   #cover {
-    position:fixed; inset:0; z-index:100; cursor:pointer; background:#f3efe8;
+    position:fixed; inset:0; z-index:100; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
+    background:#efe8dc;
     transition:opacity .7s var(--ease), visibility .7s;
   }
   #cover.gone { opacity:0; visibility:hidden; pointer-events:none; }
-  #cover video, #cover img {
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+  .env { position:absolute; inset:0; width:100%; height:100%; perspective:1400px; }
+  .env-back { position:absolute; inset:0; background:#e6dccb; }
+  .letter {
+    position:absolute; left:8%; right:8%; top:18%; height:46%; z-index:1;
+    background:#fbf7f0; display:flex; align-items:center; justify-content:center;
+    color:#2f4a32; font-family:var(--font-display); font-size:clamp(3rem, 12vw, 5.5rem); line-height:1.05;
+    transition:transform .9s .4s var(--ease);
   }
+  #cover.playing .letter { transform:translateY(-62%); }
+  .pocket { position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:linear-gradient(to top right, #efe4d4 50%, transparent 50.4%) left/50.3% 100% no-repeat,
+               linear-gradient(to top left, #e7dccb 50%, transparent 50.4%) right/50.3% 100% no-repeat; }
+  .pocket::after { content:""; position:absolute; left:0; right:0; bottom:0; height:56%; background:#f4ebdd; clip-path:polygon(0 100%, 50% 2%, 100% 100%); }
+  .flap {
+    position:absolute; left:0; right:0; top:0; height:58%; z-index:3;
+    background:#f7f1e6; clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top center;
+    transition:transform .7s var(--ease), z-index 0s .35s;
+  }
+  #cover.playing .flap { transform:rotateX(180deg); z-index:0; }
+  .seal {
+    position:absolute; left:50%; top:52%; z-index:4; width:min(46vw, 220px); height:min(46vw, 220px);
+    transform:translate(-50%, -52%); filter:drop-shadow(0 12px 10px rgba(40,28,16,.28));
+    transition:opacity .3s, transform .3s;
+  }
+  .seal svg { width:100%; height:100%; display:block; }
+  #cover.playing .seal { opacity:0; transform:translate(-50%, -52%) scale(.55); }
   #tapHint {
-    position:absolute; left:0; right:0; bottom:2rem; margin:0;
+    position:absolute; left:0; right:0; bottom:2rem; margin:0; z-index:5;
     font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#7c7268;
     animation:gentle-float 2.8s ease-in-out infinite;
     transition:opacity 2s;
@@ -181,7 +206,41 @@
 <body class="locked">
 
 <div id="cover">
-  <img id="entryPoster" src="assets/entry.png" alt="">
+  <div class="env" aria-hidden="true">
+    <div class="env-back"></div>
+    <div class="letter">Kính mời</div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="wax" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#8aa36e"/>
+            <stop offset="38%" stop-color="#4a6240"/>
+            <stop offset="72%" stop-color="#2c3c26"/>
+            <stop offset="100%" stop-color="#162014"/>
+          </radialGradient>
+          <radialGradient id="well" cx="42%" cy="36%" r="62%">
+            <stop offset="0%" stop-color="#3a4c30"/>
+            <stop offset="78%" stop-color="#24321e"/>
+            <stop offset="100%" stop-color="#182216"/>
+          </radialGradient>
+        </defs>
+        <path fill="#141c12" d="M104 16c14 1 22 12 34 12 13 0 20 10 28 20 9 11 22 16 24 30 2 15-6 24-4 38 2 13 8 22 4 34-4 13-16 18-24 28-8 10-12 24-26 28-14 4-24-2-36 0-13 2-24 12-36 8-13-4-18-16-28-26-10-11-24-16-26-30-2-13 8-22 8-36 0-13-8-24-4-36 4-13 18-18 26-28 8-11 14-26 28-30 8-2 18-4 32 0z"/>
+        <path fill="url(#wax)" d="M102 22c12 2 20 10 30 12 11 2 18 10 26 18 8 9 20 14 22 26 2 13-6 22-4 34 2 12 6 20 2 30-5 12-16 16-24 24-9 9-12 22-24 26-13 4-22 0-34 2-12 2-22 10-34 6-12-4-16-14-26-22-9-9-22-14-24-26-2-12 8-20 8-32 0-12-6-22-2-32 4-11 16-16 24-26 8-9 12-22 26-26 8-2 16-4 28 0z"/>
+        <path fill="#10180e" opacity=".45" d="M128 46c8 6 14 4 20 10-8 2-14-2-22-6-2-6 0-8 2-4zm-62 96c6 8 4 16 10 22-8-2-14-8-16-16 2-4 4-6 6-6zm64 18c10 2 16 8 18 16-8-2-16-6-22-8 0-4 2-8 4-8z"/>
+        <circle cx="101" cy="106" r="48" fill="#1a2616"/>
+        <circle cx="100" cy="104" r="46" fill="url(#well)"/>
+        <circle cx="100" cy="104" r="46" fill="none" stroke="#9aaf84" stroke-width="1.4" opacity=".28"/>
+        <circle cx="100" cy="104" r="40" fill="none" stroke="#121a10" stroke-width="2.2" opacity=".35"/>
+        <path fill="#121a10" d="M100 124c-14-12-26-20-22-32 4-10 16-8 22 2 6-10 18-12 22-2 4 12-8 20-22 32z"/>
+        <path fill="#567048" d="M100 121c-13-11-24-18-20-29 3-9 15-7 20 2 5-9 17-11 20-2 4 11-7 18-20 29z"/>
+        <path fill="#c9d7b4" opacity=".35" d="M92 96c2-6 8-8 12-4-6 0-10 1-12 4z"/>
+        <ellipse cx="74" cy="62" rx="24" ry="11" fill="#fff" opacity=".22" transform="rotate(-32 74 62)"/>
+        <ellipse cx="86" cy="70" rx="8" ry="4" fill="#fff" opacity=".18" transform="rotate(-28 86 70)"/>
+      </svg>
+    </div>
+  </div>
   <p id="tapHint">Chạm vào dấu sáp để mở</p>
 </div>
 
@@ -319,7 +378,6 @@ function openOnce() {
   if ($("cover").dataset.done) return;
   $("cover").dataset.done = "playing";
   $("cover").classList.add("playing");
-  $("entryPoster").src = "assets/entry.gif";
   setTimeout(() => {
     if ($("cover").dataset.done === "1") return;
     $("cover").dataset.done = "1";
@@ -328,7 +386,7 @@ function openOnce() {
     document.body.classList.remove("locked");
     $("strip").classList.add("in");
     $("audio").play().then(() => setMusic(true)).catch(() => {});
-  }, 3600);
+  }, 1700);
 }
 
 $("cover").addEventListener("click", (e) => { e.preventDefault(); openOnce(); });
