@@ -261,7 +261,7 @@
 <body class="locked">
 
 <div id="cover">
-  <video id="entryVideo" playsinline muted preload="auto" poster="assets/entry.png" src="assets/entry.mp4"></video>
+  <video id="entryVideo" playsinline webkit-playsinline muted preload="auto" poster="assets/entry.png" src="assets/entry.mp4" disablepictureinpicture></video>
   <img id="entryPoster" src="assets/entry.png" alt="">
   <p id="tapHint"></p>
 </div>
@@ -639,20 +639,41 @@ function tick() {
 
 function openOnce() {
   if ($("cover").dataset.done) return;
-  $("cover").classList.add("playing");
   const video = $("entryVideo");
+  const audio = $("audio");
+  video.playsInline = true;
+  video.muted = true;
+  let settled = false;
   const finish = () => {
-    if ($("cover").dataset.done) return;
+    if (settled) return;
+    settled = true;
     $("cover").dataset.done = "1";
+    video.onended = null;
+    try { video.pause(); } catch (e) {}
     $("cover").classList.add("gone");
     document.body.classList.add("open");
     document.body.classList.remove("locked");
     $("strip").classList.add("in");
+    audio.play().then(() => setMusic(true)).catch(() => {});
   };
-  video.currentTime = 0;
-  video.play().then(() => { video.onended = finish; }).catch(() => setTimeout(finish, 700));
-  setTimeout(finish, 4200);
-  $("audio").play().then(() => setMusic(true)).catch(() => {});
+  video.addEventListener("playing", () => $("cover").classList.add("playing"), { once: true });
+  video.addEventListener("ended", finish, { once: true });
+  video.addEventListener("error", finish, { once: true });
+
+  const startVideo = () => {
+    const attempt = video.play();
+    if (!attempt || !attempt.then) { finish(); return; }
+    attempt.then(() => {
+      const ms = (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 3.6) * 1000 + 600;
+      setTimeout(finish, ms);
+    }).catch(() => finish());
+  };
+
+  // iOS chỉ cho một media chạy. Mở khóa nhạc trong cú chạm, rồi tắt ngay để video không bị cắt.
+  const unlock = audio.play();
+  if (unlock && unlock.then) {
+    unlock.then(() => { audio.pause(); try { audio.currentTime = 0; } catch (e) {} startVideo(); }).catch(startVideo);
+  } else startVideo();
 }
 
 function setMusic(on) {
