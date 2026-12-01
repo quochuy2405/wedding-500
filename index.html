@@ -115,6 +115,8 @@
     letter-spacing:.28em; text-transform:uppercase; line-height:1.625;
     color:color-mix(in srgb, var(--c7) 85%, transparent);
   }
+  /* no ?to= name: show a dotted blank like the printed card */
+  .guest:empty { width:16rem; max-width:80%; height:1.6rem; margin-top:.9rem; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 24'%3E%3Cg fill='none' stroke='%232b3a1c' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M116 12H34c-8 0-12-4-9-8 2-3 7-2 7 2 0 3-4 4-6 2'/%3E%3Cpath d='M144 12h82c8 0 12-4 9-8-2-3-7-2-7 2 0 3 4 4 6 2'/%3E%3Cpath d='M34 12c-10 0-16 3-22 0'/%3E%3Cpath d='M226 12c10 0 16 3 22 0'/%3E%3Cpath d='M116 12c4-5 8-5 14 0 6 5 10 5 14 0' opacity='.8'/%3E%3C/g%3E%3Cpath fill='%232b3a1c' d='M130 7l3 5-3 5-3-5z'/%3E%3C/svg%3E") center bottom/100% auto no-repeat; opacity:.75; }
   .guest {
     margin:.55rem 0 0; font-family:var(--font-display); font-weight:400;
     font-size:2.15rem; line-height:1.1; color:var(--c1);
@@ -270,7 +272,8 @@
 <div class="page">
   <section class="hero">
     <p class="eyebrow">Trân trọng kính mời</p>
-    <p class="guest" id="guest" hidden></p>
+    <p class="guest" id="guest"></p>
+    <p class="eyebrow" style="margin-top:.9rem">Lễ cưới</p>
     <h1><span>Minh Hoàng</span><span class="amp">&amp;</span><span>Diệu Vi</span></h1>
     <div class="booth">
       <img class="slot" src="assets/prop-slot.webp" alt="">
@@ -422,7 +425,6 @@ function openOnce() {
 const guest = (new URLSearchParams(location.search).get("to") || "").trim();
 if (guest) {
   $("guest").textContent = guest;
-  $("guest").hidden = false;
   $("letterTo").textContent = guest;
 }
 
