@@ -215,7 +215,9 @@
   .print { margin:0; background:#fffaf3; padding:.4rem .4rem .65rem; box-shadow:0 .7rem 1.3rem -.7rem rgba(50,36,18,.32); }
   .print img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
   .print.wide { grid-column:1 / -1; }
-  .print.wide img { aspect-ratio:2/3; }
+  .print.wide .crop { aspect-ratio:2/3; overflow:hidden; }
+  /* zoom toward the subject so the people sit in the centre of the frame */
+  .print.wide .crop img { height:100%; transform:scale(var(--z, 1)); transform-origin:var(--o, center); }
   .families { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem 1rem; max-width:36rem; margin:2.5rem auto 0; }
   .families h3 { margin:0 0 .5rem; font-size:1.1rem; font-weight:400; font-style:italic; text-transform:uppercase; }
   .families .up { text-transform:uppercase; }
@@ -302,8 +304,8 @@
     <div class="prints">
       <figure class="print"><img src="assets/anh5.jpg" alt="Nhẫn cưới của Minh Hoàng và Diệu Vi" style="object-position:center 62%"></figure>
       <figure class="print"><img src="assets/anh6.jpg" alt="Diệu Vi" style="object-position:center 42%"></figure>
-      <figure class="print wide"><img src="assets/anh7.jpg" alt="Minh Hoàng và Diệu Vi" style="object-position:center 18%"></figure>
-      <figure class="print wide"><img src="assets/anh8.jpg" alt="Diệu Vi với khăn voan" style="object-position:center 40%"></figure>
+      <figure class="print wide"><div class="crop"><img src="assets/anh7.jpg" alt="Minh Hoàng và Diệu Vi" style="--z:1.2; --o:20% 100%"></div></figure>
+      <figure class="print wide"><div class="crop"><img src="assets/anh8.jpg" alt="Diệu Vi với khăn voan" style="--z:1.25; --o:10% 50%"></div></figure>
     </div>
   </section>
 
