@@ -404,6 +404,8 @@ function openOnce() {
   if ($("cover").dataset.done) return;
   $("cover").dataset.done = "playing";
   $("cover").classList.add("playing");
+  // play inside the tap handler: iOS blocks audio started later from a timer
+  $("audio").play().then(() => setMusic(true)).catch(() => {});
   setTimeout(() => {
     if ($("cover").dataset.done === "1") return;
     $("cover").dataset.done = "1";
@@ -411,7 +413,6 @@ function openOnce() {
     document.body.classList.add("open");
     document.body.classList.remove("locked");
     $("strip").classList.add("in");
-    $("audio").play().then(() => setMusic(true)).catch(() => {});
   }, 5000);
 }
 
