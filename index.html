@@ -38,8 +38,6 @@
   #cover video, #cover img {
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
   }
-  #entryPoster { transition:opacity .35s; }
-  #cover.playing #entryPoster { opacity:0; }
   #tapHint {
     position:absolute; left:0; right:0; bottom:2rem; margin:0;
     font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#7c7268;
@@ -638,59 +636,19 @@ function tick() {
 }
 
 function openOnce() {
-  if ($("cover").dataset.done === "1" || $("cover").dataset.done === "playing") return;
+  if ($("cover").dataset.done) return;
   $("cover").dataset.done = "playing";
-  const cover = $("cover");
-  const video = document.createElement("video");
-  video.muted = true;
-  video.defaultMuted = true;
-  video.playsInline = true;
-  video.controls = false;
-  video.preload = "auto";
-  video.disablePictureInPicture = true;
-  video.setAttribute("playsinline", "");
-  video.setAttribute("webkit-playsinline", "");
-  video.setAttribute("x5-playsinline", "");
-  video.setAttribute("x5-video-player-type", "h5");
-  video.setAttribute("x5-video-player-fullscreen", "false");
-  video.poster = "assets/entry.png";
-  video.src = "assets/entry.mp4";
-  cover.insertBefore(video, cover.firstChild);
-
-  const leaveFullscreen = () => {
-    try {
-      if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
-      if (document.fullscreenElement) document.exitFullscreen();
-    } catch (e) {}
-  };
-  video.addEventListener("webkitbeginfullscreen", leaveFullscreen);
-  video.addEventListener("fullscreenchange", leaveFullscreen);
-
-  let settled = false;
-  const finish = () => {
-    if (settled) return;
-    settled = true;
-    cover.dataset.done = "1";
-    try { video.pause(); } catch (e) {}
-    cover.classList.add("gone");
+  $("cover").classList.add("playing");
+  $("entryPoster").src = "assets/entry.gif";
+  setTimeout(() => {
+    if ($("cover").dataset.done === "1") return;
+    $("cover").dataset.done = "1";
+    $("cover").classList.add("gone");
     document.body.classList.add("open");
     document.body.classList.remove("locked");
     $("strip").classList.add("in");
     $("audio").play().then(() => setMusic(true)).catch(() => {});
-  };
-
-  video.addEventListener("playing", () => { cover.classList.add("playing"); leaveFullscreen(); }, { once: true });
-  video.addEventListener("ended", finish, { once: true });
-  video.addEventListener("error", finish, { once: true });
-
-  const attempt = video.play();
-  if (attempt && attempt.then) {
-    attempt.then(() => {
-      leaveFullscreen();
-      const ms = (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 3.6) * 1000 + 700;
-      setTimeout(finish, ms);
-    }).catch(finish);
-  } else finish();
+  }, 3600);
 }
 
 function setMusic(on) {
