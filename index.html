@@ -48,7 +48,7 @@
   .env { position:absolute; inset:0; width:100%; height:100%; perspective:1400px; }
   .env-back { position:absolute; inset:0; background:var(--mottle), var(--paper) #e6dccb; background-blend-mode:normal, multiply; box-shadow:inset 0 0 6rem rgba(70,50,30,.18); }
   .letter {
-    position:absolute; left:8%; right:8%; top:18%; height:46%; z-index:1;
+    position:absolute; left:5%; right:5%; top:5%; height:90%; z-index:1;
     background:var(--paper) #fdfaf4; background-blend-mode:multiply; box-shadow:0 0 .6rem rgba(60,40,20,.12);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12em; text-align:center;
     color:#2f4a32; font-family:var(--font-display); font-size:clamp(2.6rem, 10vw, 4.6rem); line-height:1.05;
@@ -56,7 +56,7 @@
   }
   .letter span:last-child { font-size:.78em; }
   .letter span:empty { display:none; }
-  #cover.playing .letter { transform:translateY(-8%) scale(1.05); }
+  #cover.playing .letter { transform:scale(1.02); }
   /* clip on pseudo-elements so the parent's drop-shadow (fold shadow) is not clipped away */
   .pocket { position:absolute; inset:0; z-index:3; pointer-events:none; transform-origin:bottom center; transition:transform 2s cubic-bezier(.45,.05,.25,1) 1.3s; filter:drop-shadow(0 -1px 2px rgba(60,40,20,.2)); }
   .side { position:absolute; inset:0; z-index:2; pointer-events:none; filter:drop-shadow(0 0 3px rgba(60,40,20,.22));
@@ -146,10 +146,14 @@
     box-shadow:0 1.2em 2.2em -1.3em rgba(0,0,0,.35);
     transform:translateY(-125%) rotate(-1.5deg); transform-origin:top center;
   }
+  .strip { position:relative; }
+  /* shade where the paper leaves the slit so it reads as still tucked inside the slot */
+  .strip::after { content:""; position:absolute; left:0; right:0; top:0; height:2.4em; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(25,18,10,.5), rgba(25,18,10,.15) 40%, rgba(25,18,10,0)); }
   .strip.in { animation:photodrop 1.15s var(--ease) both; }
   @keyframes photodrop {
     from { transform:translateY(-125%) rotate(-1.5deg); }
-    to { transform:translateY(4px) rotate(-1.5deg); }
+    to { transform:translateY(-6px) rotate(-1.5deg); }
   }
   .frame { aspect-ratio:4/3; overflow:hidden; background:color-mix(in srgb, var(--c8) 50%, transparent); }
   .frame img { width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block; }
@@ -243,7 +247,7 @@
 
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
-    .strip { transform:translateY(4px) rotate(-1.5deg); }
+    .strip { transform:translateY(-6px) rotate(-1.5deg); }
   }
 </style>
 </head>
@@ -273,7 +277,7 @@
   <section class="hero">
     <p class="eyebrow">Trân trọng kính mời</p>
     <p class="guest" id="guest"></p>
-    <p class="eyebrow" style="margin-top:.9rem">Lễ cưới</p>
+    <p class="eyebrow" style="margin-top:.9rem">Tham dự lễ cưới</p>
     <h1><span>Minh Hoàng</span><span class="amp">&amp;</span><span>Diệu Vi</span></h1>
     <div class="booth">
       <img class="slot" src="assets/prop-slot.webp" alt="">
